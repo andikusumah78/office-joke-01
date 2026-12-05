@@ -17,6 +17,13 @@ LINE = (
 
 
 def main() -> None:
+    # One sentence means exactly one terminal full stop and no
+    # sentence-ending punctuation hiding mid-line: a second sentence
+    # smuggled in after a period would still read as one file.
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise SystemExit("entry must be exactly one sentence")
+    if any(c in ".!?" for c in LINE[:-1]):
+        raise SystemExit("entry has sentence-ending punctuation mid-line")
     text = LINE + "\n"
     # Gate the exact bytes the judge will read, trailing newline included:
     # one sentence, 1-199 characters.
